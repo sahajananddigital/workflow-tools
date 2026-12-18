@@ -1,0 +1,301 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../index.css';
+import { FOSSBILLING_ORDER_URL } from '../config/billing';
+
+interface Props {
+    frontmatter?: {
+        title?: string;
+        description?: string;
+    };
+    title?: string;
+    description?: string;
+}
+
+const { frontmatter, title, description } = Astro.props;
+const pageTitle = frontmatter?.title || title || 'Documentation — Bulk Product Updater';
+const pageDescription =
+    frontmatter?.description ||
+    description ||
+    'Documentation for Bulk Product Updater — multi-platform bulk product management starting with WooCommerce.';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+
+const currentPath = Astro.url.pathname;
+const navItems = [
+    { label: 'Overview', href: `${base}docs/` },
+    { label: 'Getting Started', href: `${base}docs/guide/getting-started/` },
+    { label: 'Features & Usage', href: `${base}docs/guide/features/` },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="app-header-inner">
+                <a href={base} class="app-brand">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                        <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                        <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                    </svg>
+                    <span>Bulk Product Updater</span>
+                </a>
+                <nav class="app-nav">
+                    <a href={base} class="app-nav-link">Open App</a>
+                    <a href={`${base}docs/`} class="app-nav-link">Docs</a>
+                    <a
+                        href={FOSSBILLING_ORDER_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="app-nav-link"
+                    >
+                        Billing
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="app-main docs-layout">
+            <aside class="docs-sidebar" aria-label="Documentation Navigation">
+                <div class="docs-sidebar-title">Guide</div>
+                <ul class="docs-sidebar-list">
+                    {
+                        navItems.map((item) => {
+                            const active =
+                                currentPath === item.href ||
+                                currentPath === item.href.replace(/\/$/, '');
+                            return (
+                                <li>
+                                    <a
+                                        href={item.href}
+                                        class={`docs-sidebar-link ${active ? 'is-active' : ''}`}
+                                    >
+                                        {item.label}
+                                    </a>
+                                </li>
+                            );
+                        })
+                    }
+                </ul>
+            </aside>
+
+            <article class="docs-content-card">
+                <slot />
+            </article>
+        </main>
+
+        <footer class="app-footer">
+            <div class="app-footer-inner">
+                <div>
+                    <strong>Bulk Product Updater</strong> — Powered by{' '}
+                    <a
+                        href="https://sahajananddigital.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="app-nav-link"
+                    >
+                        Sahajanand Digital
+                    </a>
+                </div>
+                <div style="display: flex; gap: 1.25rem;">
+                    <a href={base} class="app-nav-link">App</a>
+                    <a
+                        href={FOSSBILLING_ORDER_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="app-nav-link"
+                    >
+                        Order License
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <style>
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .docs-sidebar {
+            background: var(--wpds-color-bg-surface-elevated);
+            border: 1px solid var(--wpds-color-border-subtle);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem;
+            position: sticky;
+            top: 84px;
+        }
+
+        .docs-sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--wpds-color-fg-muted);
+            margin-bottom: 0.6rem;
+            padding: 0 0.5rem;
+        }
+
+        .docs-sidebar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .docs-sidebar-link {
+            display: block;
+            padding: 0.45rem 0.6rem;
+            border-radius: var(--radius-control);
+            color: var(--wpds-color-fg-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .docs-sidebar-link:hover {
+            background: var(--wpds-color-bg-surface-subtle);
+            color: var(--wpds-color-bg-interactive-brand);
+        }
+
+        .docs-sidebar-link.is-active {
+            background: var(--wpds-color-bg-interactive-brand-soft);
+            color: var(--wpds-color-bg-interactive-brand);
+            font-weight: 600;
+        }
+
+        .docs-content-card {
+            background: var(--wpds-color-bg-surface-elevated);
+            border: 1px solid var(--wpds-color-border-subtle);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            padding: 2rem;
+            line-height: 1.7;
+            color: var(--wpds-color-fg-secondary);
+        }
+
+        .docs-content-card :global(h1) {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--wpds-color-fg-primary);
+        }
+
+        .docs-content-card :global(h2) {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 1.75rem;
+            margin-bottom: 0.65rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--wpds-color-border-subtle);
+            color: var(--wpds-color-fg-primary);
+        }
+
+        .docs-content-card :global(h3) {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 1.25rem;
+            margin-bottom: 0.45rem;
+            color: var(--wpds-color-fg-primary);
+        }
+
+        .docs-content-card :global(p) {
+            margin-bottom: 0.85rem;
+        }
+
+        .docs-content-card :global(ul),
+        .docs-content-card :global(ol) {
+            padding-left: 1.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .docs-content-card :global(li) {
+            margin-bottom: 0.35rem;
+        }
+
+        .docs-content-card :global(a) {
+            color: var(--wpds-color-bg-interactive-brand);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .docs-content-card :global(a:hover) {
+            text-decoration: underline;
+        }
+
+        .docs-content-card :global(code) {
+            background: #f1f5f9;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.88em;
+            color: var(--wpds-color-fg-primary);
+        }
+
+        .docs-content-card :global(pre) {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: var(--radius-control);
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+
+        .docs-content-card :global(pre code) {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .docs-content-card :global(blockquote) {
+            background: #eff6ff;
+            border-left: 3px solid var(--wpds-color-bg-interactive-brand);
+            padding: 0.85rem 1rem;
+            border-radius: 0 var(--radius-control) var(--radius-control) 0;
+            margin: 1rem 0;
+            color: var(--wpds-color-fg-primary);
+        }
+
+        .docs-content-card :global(img) {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid var(--wpds-color-border-subtle);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 768px) {
+            .docs-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .docs-sidebar {
+                position: static;
+            }
+
+            .docs-content-card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</BaseLayout>

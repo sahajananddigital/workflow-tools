@@ -1,0 +1,106 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { FOSSBILLING_ORDER_URL } from '../../config/billing';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+---
+
+<DocsLayout
+    title="Bulk Product Updater Docs"
+    description="One software for multi-platform product management — starting with WooCommerce."
+>
+    <h1>Bulk Product Updater Documentation</h1>
+    <p>
+        One software to bulk manage products across e-commerce platforms — starting with{' '}
+        <strong>WooCommerce</strong>, with subscription licensing handled through{' '}
+        <strong>FOSSBilling</strong>.
+    </p>
+
+    <div class="docs-cta-row">
+        <a href={`${base}docs/guide/getting-started/`} class="btn-primary">
+            Getting Started
+        </a>
+        <a href={`${base}?playground=1`} class="btn-secondary">Try Live Playground</a>
+        <a href={base} class="btn-secondary">Launch App</a>
+        <a
+            href={FOSSBILLING_ORDER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+        >
+            Get License (FOSSBilling)
+        </a>
+    </div>
+
+    <div class="docs-feature-grid">
+        <div class="docs-feature-card">
+            <h3>Multi-Platform Ready</h3>
+            <p>
+                Built around clean platform adapters so one tool manages WooCommerce today and
+                expands to Shopify, Magento 2, and PrestaShop.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Spreadsheet Interface</h3>
+            <p>
+                Edit product titles, SKUs, regular/sale prices, stock quantities, meta fields, and
+                descriptions inline.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>FOSSBilling Licensing</h3>
+            <p>
+                Verify license keys directly via FOSSBilling or try the workspace immediately in
+                Free Trial Mode.
+            </p>
+        </div>
+    </div>
+
+    <style>
+        .docs-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        .docs-cta-row a {
+            text-decoration: none;
+        }
+
+        .docs-cta-row .btn-primary {
+            color: #ffffff;
+        }
+
+        .docs-cta-row .btn-secondary {
+            color: var(--wpds-color-fg-primary);
+        }
+
+        .docs-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .docs-feature-card {
+            border: 1px solid var(--wpds-color-border-subtle);
+            border-radius: var(--radius-control);
+            background: var(--wpds-color-bg-surface-subtle);
+            padding: 1rem 1.15rem;
+        }
+
+        .docs-feature-card h3 {
+            margin-top: 0;
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .docs-feature-card p {
+            margin-bottom: 0;
+            font-size: 0.88rem;
+        }
+    </style>
+</DocsLayout>

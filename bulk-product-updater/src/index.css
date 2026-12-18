@@ -1,0 +1,324 @@
+:root {
+  /* WordPress UI Theme Override (printing-tools blue-600) */
+  --wp-admin-theme-color: #2563eb;
+  --wp-admin-theme-color--rgb: 37, 99, 235;
+  --wp-admin-theme-color-darker-10: #1d4ed8;
+  --wp-admin-theme-color-darker-20: #1e40af;
+
+  /* WordPress Design System (--wpds-*) Tokens */
+  --wpds-color-bg-surface-neutral: #f9fafb;
+  --wpds-color-bg-surface-elevated: #ffffff;
+  --wpds-color-bg-surface-subtle: #f8fafc;
+  --wpds-color-bg-interactive-brand: #2563eb;
+  --wpds-color-bg-interactive-brand-hover: #1d4ed8;
+  --wpds-color-bg-interactive-brand-soft: #eff6ff;
+
+  --wpds-color-fg-primary: #111827;
+  --wpds-color-fg-secondary: #4b5563;
+  --wpds-color-fg-muted: #6b7280;
+
+  --wpds-color-border-subtle: #e5e7eb;
+  --wpds-color-border-hover: #93c5fd;
+  --wpds-color-border-focus: #2563eb;
+
+  /* Legacy app aliases mapped to WPDS / printing-tools palette */
+  --color-primary: 221 83% 53%;
+  --color-primary-dark: 224 76% 48%;
+  --color-primary-light: 214 100% 97%;
+  --color-bg: #f9fafb;
+  --color-bg-base: 210 20% 98%;
+  --color-bg-subtle: 0 0% 100%;
+  --color-bg-surface: 0 0% 100%;
+  --color-text: #111827;
+  --color-text-main: 221 39% 11%;
+  --color-text-muted: #6b7280;
+  --color-text-light: #4b5563;
+  --color-border: #e5e7eb;
+  --color-border-hover: #93c5fd;
+  --color-success: 160 84% 39%;
+  --color-warning: 38 92% 50%;
+  --color-error: #dc2626;
+
+  /* Spacing & Radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px 0 rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.04);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-sm: 14px;
+  --font-base: 14px;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--wpds-color-bg-surface-neutral);
+  color: var(--wpds-color-fg-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  font-size: var(--font-sm);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  color: var(--wpds-color-fg-primary);
+}
+
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Shared App Shell (printing-tools layout) */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--wpds-color-bg-surface-neutral);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--wpds-color-bg-surface-elevated);
+  border-bottom: 1px solid var(--wpds-color-border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-header-inner.wide {
+  max-width: 1440px;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--wpds-color-bg-interactive-brand);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.app-nav-link {
+  color: var(--wpds-color-fg-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.app-nav-link:hover {
+  color: var(--wpds-color-bg-interactive-brand);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.app-main.wide {
+  max-width: 1440px;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+.app-footer {
+  background: var(--wpds-color-bg-surface-neutral);
+  border-top: 1px solid var(--wpds-color-border-subtle);
+  padding: 2rem 1.25rem;
+  margin-top: auto;
+  color: var(--wpds-color-fg-muted);
+  font-size: 0.85rem;
+}
+
+.app-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* WordPress UI Component Theme Polishing */
+.components-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  border-radius: var(--radius-control) !important;
+  font-weight: 500 !important;
+  transition: all 0.15s ease !important;
+}
+
+.components-button.is-primary {
+  background-color: var(--wpds-color-bg-interactive-brand) !important;
+  border-color: var(--wpds-color-bg-interactive-brand) !important;
+  color: #ffffff !important;
+}
+
+.components-button.is-primary:hover:not(:disabled) {
+  background-color: var(--wpds-color-bg-interactive-brand-hover) !important;
+  border-color: var(--wpds-color-bg-interactive-brand-hover) !important;
+}
+
+.components-button.is-secondary {
+  border-color: var(--wpds-color-border-subtle) !important;
+  color: var(--wpds-color-fg-primary) !important;
+  background-color: #ffffff !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.components-button.is-secondary:hover:not(:disabled) {
+  border-color: var(--wpds-color-border-hover) !important;
+  color: var(--wpds-color-bg-interactive-brand) !important;
+}
+
+.components-card {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--wpds-color-border-subtle) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background-color: var(--wpds-color-bg-surface-elevated) !important;
+}
+
+.components-text-control__input,
+.components-select-control__input {
+  border-radius: var(--radius-control) !important;
+  border-color: #d1d5db !important;
+}
+
+.components-text-control__input:focus,
+.components-select-control__input:focus {
+  border-color: var(--wpds-color-border-focus) !important;
+  box-shadow: 0 0 0 1px var(--wpds-color-border-focus) !important;
+}
+
+.components-modal__frame {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--wpds-color-border-subtle) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Legacy button / input helpers still used in inner product modals */
+.btn-primary {
+  background-color: var(--wpds-color-bg-interactive-brand);
+  color: white;
+  border: 1px solid var(--wpds-color-bg-interactive-brand);
+  border-radius: var(--radius-control);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--wpds-color-bg-interactive-brand-hover);
+  border-color: var(--wpds-color-bg-interactive-brand-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--wpds-color-fg-primary);
+  border: 1px solid var(--wpds-color-border-subtle);
+  border-radius: var(--radius-control);
+  padding: 0.45rem 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--wpds-color-border-hover);
+  color: var(--wpds-color-bg-interactive-brand);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius-control);
+  padding: 0.55rem 0.75rem;
+  line-height: 1.4;
+  color: var(--wpds-color-fg-primary);
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus {
+  border-color: var(--wpds-color-border-focus);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
