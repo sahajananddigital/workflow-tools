@@ -33,7 +33,7 @@ export const BillingModal: React.FC<BillingModalProps> = ({ isOpen, onClose }) =
                             <strong>{isLicensed ? 'Active License' : isTrial ? 'Trial Mode' : 'Unlicensed'}</strong>
                             <div style={{ fontSize: '0.82rem', marginTop: '0.15rem' }}>
                                 {isLicensed && license.licenseKey
-                                    ? `Key: ${license.licenseKey}`
+                                    ? `Key: ${license.licenseKey}${license.licensedTo ? ` · ${license.licensedTo}` : ''}${license.expiresAt ? ` (Expires: ${license.expiresAt})` : ''}`
                                     : 'Purchase a plan via FOSSBilling to unlock full licensed access.'}
                             </div>
                         </div>

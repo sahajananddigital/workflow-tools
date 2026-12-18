@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import axios from 'axios';
 import { verifyFossBillingLicense } from './billing';
-import { FOSSBILLING_LICENSE_CHECK_URL } from '../config/billing';
+import { getLicenseCheckUrl } from '../config/billing';
 
 vi.mock('axios', () => ({
     default: {
@@ -23,17 +23,33 @@ describe('verifyFossBillingLicense', () => {
         expect(mockPost).not.toHaveBeenCalled();
     });
 
-    it('returns valid=true when FOSSBilling responds with result=true', async () => {
-        mockPost.mockResolvedValueOnce({ data: { result: true, error: null } });
+    it('returns valid=true when FOSSBilling responds with license metadata object', async () => {
+        mockPost.mockResolvedValueOnce({
+            data: {
+                result: {
+                    licensed_to: 'Sahajanand Digital',
+                    expires_at: '2027-12-18 13:00:08',
+                    valid: true,
+                },
+                error: null,
+            },
+        });
 
-        const result = await verifyFossBillingLicense('BPU-TEST-1234', 'store.example.com');
+        const result = await verifyFossBillingLicense('WBUPOLR-OFY7-1DE3', 'store.example.com', '/');
 
-        expect(result).toEqual({ valid: true, message: 'License verified successfully.' });
+        expect(result).toEqual({
+            valid: true,
+            message: 'License verified for Sahajanand Digital.',
+            licensedTo: 'Sahajanand Digital',
+            expiresAt: '2027-12-18 13:00:08',
+        });
         expect(mockPost).toHaveBeenCalledWith(
-            FOSSBILLING_LICENSE_CHECK_URL,
+            getLicenseCheckUrl(),
             expect.objectContaining({
-                license: 'BPU-TEST-1234',
+                license: 'WBUPOLR-OFY7-1DE3',
                 host: 'store.example.com',
+                ip: '0.0.0.0',
+                path: '/',
             }),
             expect.any(Object)
         );
@@ -49,12 +65,12 @@ describe('verifyFossBillingLicense', () => {
         expect(result).toEqual({ valid: false, message: 'License key is invalid or expired.' });
     });
 
-    it('handles network failures gracefully', async () => {
+    it('handles CORS or network failures gracefully', async () => {
         mockPost.mockRejectedValueOnce(new Error('Network Error'));
 
-        const result = await verifyFossBillingLicense('BPU-TEST-1234', 'store.example.com');
+        const result = await verifyFossBillingLicense('WBUPOLR-OFY7-1DE3', 'store.example.com');
 
         expect(result.valid).toBe(false);
-        expect(result.message).toMatch(/Unable to reach FOSSBilling license server/i);
+        expect(result.message).toMatch(/Blocked by CORS or network error/i);
     });
 });

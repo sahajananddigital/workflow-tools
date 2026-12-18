@@ -9,4 +9,15 @@ export default defineConfig({
     base,
     output: 'static',
     integrations: [react()],
+    vite: {
+        server: {
+            proxy: {
+                '/fossbilling-api': {
+                    target: 'https://server.sahajananddigital.in',
+                    changeOrigin: true,
+                    rewrite: (path) => path.replace(/^\/fossbilling-api/, ''),
+                },
+            },
+        },
+    },
 });

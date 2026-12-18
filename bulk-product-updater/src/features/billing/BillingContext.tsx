@@ -67,6 +67,8 @@ export const BillingProvider: React.FC<{ children: ReactNode }> = ({ children })
                     mode: 'licensed',
                     licenseKey: licenseKey.trim(),
                     host,
+                    licensedTo: result.licensedTo,
+                    expiresAt: result.expiresAt,
                     verifiedAt: new Date().toISOString(),
                     message: result.message,
                 });

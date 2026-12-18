@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { APP_VERSION, FOSSBILLING_LICENSE_CHECK_URL } from '../config/billing';
+import { APP_VERSION, getLicenseCheckUrl } from '../config/billing';
 
 export type LicenseMode = 'licensed' | 'trial' | 'unlicensed';
 
@@ -7,6 +7,8 @@ export interface LicenseState {
     mode: LicenseMode;
     licenseKey: string;
     host: string;
+    licensedTo?: string;
+    expiresAt?: string;
     verifiedAt?: string;
     message?: string;
 }
@@ -14,10 +16,18 @@ export interface LicenseState {
 export interface LicenseVerificationResult {
     valid: boolean;
     message: string;
+    licensedTo?: string;
+    expiresAt?: string;
+}
+
+interface FossBillingLicenseResult {
+    valid?: boolean;
+    licensed_to?: string;
+    expires_at?: string;
 }
 
 interface FossBillingApiResponse {
-    result: unknown;
+    result: boolean | FossBillingLicenseResult | null;
     error: {
         message?: string;
         code?: number;
@@ -31,9 +41,17 @@ export const getCurrentHost = (): string => {
     return 'localhost';
 };
 
+export const getCurrentPath = (): string => {
+    if (typeof window !== 'undefined' && window.location?.pathname) {
+        return window.location.pathname;
+    }
+    return '/';
+};
+
 export const verifyFossBillingLicense = async (
     licenseKey: string,
-    host: string = getCurrentHost()
+    host: string = getCurrentHost(),
+    path: string = getCurrentPath()
 ): Promise<LicenseVerificationResult> => {
     const trimmedKey = licenseKey.trim();
     if (!trimmedKey) {
@@ -42,11 +60,13 @@ export const verifyFossBillingLicense = async (
 
     try {
         const response = await axios.post<FossBillingApiResponse>(
-            FOSSBILLING_LICENSE_CHECK_URL,
+            getLicenseCheckUrl(),
             {
                 license: trimmedKey,
                 host,
                 version: APP_VERSION,
+                ip: '0.0.0.0',
+                path,
             },
             {
                 headers: {
@@ -63,16 +83,27 @@ export const verifyFossBillingLicense = async (
             };
         }
 
-        if (data?.result) {
+        if (data?.result === true) {
             return {
                 valid: true,
                 message: 'License verified successfully.',
             };
         }
 
+        if (data?.result && typeof data.result === 'object' && data.result.valid !== false) {
+            return {
+                valid: true,
+                message: data.result.licensed_to
+                    ? `License verified for ${data.result.licensed_to}.`
+                    : 'License verified successfully.',
+                licensedTo: data.result.licensed_to,
+                expiresAt: data.result.expires_at,
+            };
+        }
+
         return {
             valid: false,
-            message: 'Unexpected response from FOSSBilling license server.',
+            message: 'License key is invalid or expired.',
         };
     } catch (error) {
         if (axios.isAxiosError(error)) {
@@ -83,7 +114,8 @@ export const verifyFossBillingLicense = async (
         }
         return {
             valid: false,
-            message: 'Unable to reach FOSSBilling license server. Check your network or server CORS configuration.',
+            message:
+                'Blocked by CORS or network error reaching server.sahajananddigital.in. Enable Access-Control-Allow-Origin on the FOSSBilling server (or run via npm run dev proxy).',
         };
     }
 };

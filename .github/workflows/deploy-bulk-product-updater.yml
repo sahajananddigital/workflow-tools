@@ -49,6 +49,7 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: 1
           ASTRO_SITE_URL: ${{ steps.pages.outputs.origin }}
           ASTRO_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          PUBLIC_FOSSBILLING_LICENSE_CHECK_URL: ${{ vars.PUBLIC_FOSSBILLING_LICENSE_CHECK_URL }}
         run: npm run build
 
       - name: Upload Pages artifact
