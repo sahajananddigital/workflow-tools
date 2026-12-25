@@ -1,0 +1,160 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { FOSSBILLING_ORDER_URL } from '../../config/billing';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+---
+
+<DocsLayout
+    title="Workflow Tools Documentation — Workflow Tools"
+    description="Unified guides for all six Workflow Tools modules, local SQLite storage, WooCommerce syncing, and OpenWA WhatsApp REST automation."
+>
+    <h1>Documentation Overview</h1>
+    <p>
+        Every utility in <strong>Workflow Tools</strong> shares the same WordPress Design System UI,
+        zero-gate browser SQLite workspace (<code>sql.js</code> WebAssembly), and portable{' '}
+        <code>.sqlite</code> database export.
+    </p>
+
+    <div class="docs-overview-grid">
+        <div class="docs-overview-card">
+            <div class="docs-overview-top">
+                <h3>Getting Started</h3>
+                <span class="wpds-badge is-brand">Setup Guide</span>
+            </div>
+            <p>
+                Walk through the unified SQLite workspace, local dev setup, WooCommerce REST API key
+                generation, and FOSSBilling licensing.
+            </p>
+            <div class="docs-overview-actions">
+                <a href={`${base}docs/guide/getting-started/`} class="components-button is-primary">
+                    Read Getting Started
+                </a>
+            </div>
+        </div>
+
+        <div class="docs-overview-card">
+            <div class="docs-overview-top">
+                <h3>SQLite &amp; All 6 Modules</h3>
+                <span class="wpds-badge is-brand">Architecture</span>
+            </div>
+            <p>
+                Inspect exact SQLite tables used by Bulk Product Updater, HR &amp; Payroll, Cost
+                Estimator, Bulk SMS, WhatsApp, and Invitation Maker.
+            </p>
+            <div class="docs-overview-actions">
+                <a href={`${base}docs/guide/features/`} class="components-button is-secondary">
+                    Explore Schema &amp; Modules
+                </a>
+            </div>
+        </div>
+
+        <div class="docs-overview-card">
+            <div class="docs-overview-top">
+                <h3>OpenWA API Spec</h3>
+                <span class="wpds-badge is-brand">@open-wa/wa-automate</span>
+            </div>
+            <p>
+                Full HTTP reference for Easy API (<code>/sendText</code>, <code>/sendImage</code>)
+                and Multi-Session v2 REST endpoints with <code>X-API-Key</code> auth.
+            </p>
+            <div class="docs-overview-actions">
+                <a href={`${base}docs/guide/openwa-api/`} class="components-button is-primary">
+                    View OpenWA Spec
+                </a>
+                <a href={`${base}?module=whatsapp`} class="components-button is-secondary">
+                    Launch WhatsApp Sender
+                </a>
+            </div>
+        </div>
+
+        <div class="docs-overview-card">
+            <div class="docs-overview-top">
+                <h3>Interactive App &amp; Billing</h3>
+                <span class="wpds-badge">FOSSBilling</span>
+            </div>
+            <p>
+                Test Bulk Product Updater right away with the 24-item offline Playground store or
+                manage your subscription license.
+            </p>
+            <div class="docs-overview-actions">
+                <a href={`${base}?playground=1`} class="components-button is-secondary">
+                    Try Store Playground
+                </a>
+                <a
+                    href={FOSSBILLING_ORDER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="components-button is-secondary"
+                >
+                    Order License
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .docs-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.15rem;
+        }
+
+        .docs-overview-card {
+            border: 1px solid var(--wpds-color-border-subtle);
+            border-radius: var(--radius-card);
+            background: var(--wpds-color-bg-surface-neutral);
+            padding: 1.1rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            justify-content: space-between;
+        }
+
+        .docs-overview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .docs-overview-top h3 {
+            margin: 0 !important;
+            font-size: 1rem !important;
+        }
+
+        .docs-overview-card p {
+            margin: 0 !important;
+            font-size: 0.875rem;
+        }
+
+        .docs-overview-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.25rem;
+        }
+
+        .docs-overview-actions a {
+            text-decoration: none !important;
+        }
+
+        .docs-overview-actions .components-button.is-primary {
+            color: #ffffff !important;
+        }
+
+        .docs-overview-actions .components-button.is-secondary {
+            color: var(--wpds-color-fg-primary) !important;
+        }
+
+        @media (max-width: 720px) {
+            .docs-overview-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</DocsLayout>

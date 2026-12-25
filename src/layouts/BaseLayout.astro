@@ -1,0 +1,35 @@
+---
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = 'Workflow Tools — Unified Local SQLite Suite',
+    description = 'Bulk Product Updater, HR & Payroll, Cost Estimator, Bulk SMS, Bulk WhatsApp, and Invitation Maker powered by local SQLite.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href={`${base}vite.svg`} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <meta name="description" content={description} />
+        <title>{title}</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
